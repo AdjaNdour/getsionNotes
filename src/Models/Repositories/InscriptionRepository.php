@@ -19,7 +19,9 @@ class InscriptionRepository
                 inner join classes c on i.classe_id = c.id 
                 inner join statuts s on i.statut_id = s.id 
                 inner join etablissements et on i.etablissement_id = et.id 
-                inner join eleves e on i.eleve_id = e.id";
+                inner join eleves e on i.eleve_id = e.id
+                inner join anneescolaires a on i.annee_id = a.id
+                where a.actif=1";
 
         $tableauInscription = Database::query($pdo, $sql, false);
         $InscriptionsObject = [];
