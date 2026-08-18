@@ -10,11 +10,6 @@ CREATE TABLE roles (
     nomRole VARCHAR(50) NOT NULL
 );
 
-CREATE TABLE statuts (
-    id SERIAL PRIMARY KEY,
-    nomRole VARCHAR(50) NOT NULL
-);
-
 CREATE TABLE utilisateurs (
     id SERIAL PRIMARY KEY,
     nom VARCHAR(50) NOT NULL,
@@ -44,6 +39,11 @@ CREATE TABLE etablissements (
     nomEtablissement VARCHAR(50) NOT NULL
 );
 
+CREATE TABLE statuts (
+    id SERIAL PRIMARY KEY,
+    nomStatut VARCHAR(50) NOT NULL
+);
+
 CREATE TABLE inscriptions (
     id SERIAL PRIMARY KEY,
     statut_id INT REFERENCES statuts(id),
@@ -53,6 +53,16 @@ CREATE TABLE inscriptions (
     etablissement_id INT REFERENCES etablissements(id) ON DELETE CASCADE
 );
 
+CREATE TABLE typeTransfert (string|null
+    id SERIAL PRIMARY KEY,
+    nomType VARCHAR(50) NOT NULL
+);
+CREATE TABLE transfert (
+    id SERIAL PRIMARY KEY,
+    typeTransfert_id INT REFERENCES typeTransfert(id),
+    id_utilisateur int REFERENCES utilisateurs(id),
+    inscription_id INT REFERENCES inscriptions(id) ON DELETE CASCADE
+);
 
 SELECT * FROM anneeScolaires;
 
@@ -65,3 +75,5 @@ SELECT * FROM classes;
 SELECT * FROM eleves;
 
 SELECT * FROM inscriptions;
+
+SELECT * FROM transfert;
