@@ -11,7 +11,7 @@ class Inscription
     private Etablissement $etablissement;
 
     public function __construct(
-        AnneeScolaire $anneeScolaire,
+        ?AnneeScolaire $anneeScolaire,
         Eleve $eleve,
         Classe $classe,
         Etablissement $etablissement,
