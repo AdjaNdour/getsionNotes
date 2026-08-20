@@ -1,16 +1,36 @@
 <?php
-
-require_once dirname(__DIR__) . "/src/Models/Repositories/ClasseRepository.php";
-require_once dirname(__DIR__) . "/src/Models/Repositories/InscriptionRepository.php";
-require_once dirname(__DIR__) . "/src/Core/Debug.php";
-require_once dirname(__DIR__) . "/src/Core/Database.php";
-
-if (!defined("WEB_ROUTE")) {
-    $protocole = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
-    $host = $_SERVER['HTTP_HOST'] ?? 'localhost';
-    define("WEB_ROUTE", $protocole . '://' . $host);
+if (!defined('PATHBASE')) {
+    define('PATHBASE', dirname(__DIR__));
 }
 
+spl_autoload_register(function ($class) {
+    $directories = [
+        PATHBASE . "/src/Core/$class.php",
+        PATHBASE . "/src/Models/Entities/$class.php",
+        PATHBASE . "/src/Models/Repositories/$class.php",
+        PATHBASE . "/src/Models/DTO/$class.php",
+        PATHBASE . "/src/Services/$class.php",
+        PATHBASE . "/src/Controllers/$class.php",
+    ];
 
-// Debug::dd(ClasseRepository::SelectAllClasse());
-Debug::dd(InscriptionRepository::selectInscriptionWithEleve());
+    foreach ($directories as $file) {
+        if (file_exists($file)) {
+            require_once $file;
+            return;
+        }
+    }
+});
+
+require_once PATHBASE . "/src/Models/Entities/Role.php";
+require_once PATHBASE . "/src/Models/Entities/Utilisateur.php";
+
+require_once PATHBASE . "/src/Core/SessionManager.php";
+SessionManager::sessionStart();
+
+require_once PATHBASE . "/src/Core/Helpers.php";
+require_once PATHBASE . "/src/Core/Debug.php";
+require_once PATHBASE . "/src/Core/Database.php";
+require_once PATHBASE . "/src/Core/Router.php";
+
+$router = new Router();
+$router->run();

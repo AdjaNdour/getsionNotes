@@ -4,13 +4,15 @@ class Helpers
 {
     public static function asset(string $path): void
     {
-        echo WEB_ROUTE . "/assets/css/$path";
+        echo WEB_ROUTE . "/assets/css/" . ltrim($path, '/');
     }
 
     public static function showProfil(): void
     {
         $userConnect = SessionManager::getData(KEY_USERCONNECT);
-        if ($userConnect) {
+        if ($userConnect instanceof Utilisateur) {
+            echo $userConnect->getNomComplet();
+        } elseif (is_array($userConnect)) {
             echo ($userConnect["prenom"] ?? "") . " " . ($userConnect["nom"] ?? "");
         }
     }
@@ -18,13 +20,14 @@ class Helpers
     public static function showUrlProfilPhoto(): void
     {
         $userConnect = SessionManager::getData(KEY_USERCONNECT);
-        if ($userConnect) {
+        if (is_array($userConnect)) {
             echo $userConnect["photo"] ?? "";
         }
     }
 
     public static function pathUrl(string $uri = ""): void
     {
-        echo WEB_ROUTE . "/$uri";
+        $cleanUri = ltrim($uri, '/');
+        echo WEB_ROUTE . ($cleanUri !== '' ? '/' . $cleanUri : '');
     }
 }

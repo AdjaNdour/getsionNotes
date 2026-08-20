@@ -1,51 +1,43 @@
 <?php
-
+require_once __DIR__ . "/Eleve.php";
+require_once __DIR__ . "/Classe.php";
+require_once __DIR__ . "/AnneeScolaire.php";
+require_once __DIR__ . "/Utilisateur.php";
+require_once __DIR__ . "/StatutTransfert.php";
+require_once __DIR__ . "/Inscription.php";
 class Transfert
 {
-    private ?int $id;
-    private TypeTransfert $typeTransfert;
-    private Utilisateur $utulisateur;
+    private int $id;
+    private string $etablissementSortant;
+    private string $etablissementEntrant;
     private Inscription $inscription;
+    private StatutTransfert $statut;
 
     public function __construct(
-        Utilisateur $utulisateur,
+        string $etablissementSortant,
+        string $etablissementEntrant,
         Inscription $inscription,
-        TypeTransfert $typeTransfert,
-        ?int $id = null
+        StatutTransfert $statut
     ) {
-        $this->id = $id;
-        $this->typeTransfert = $typeTransfert;
-        $this->utulisateur = $utulisateur;
+        $this->etablissementSortant = $etablissementSortant;
+        $this->etablissementEntrant = $etablissementEntrant;
         $this->inscription = $inscription;
+        $this->statut = $statut;
     }
-    public function getId(): ?int
+
+    public function getId(): int
     {
         return $this->id;
     }
 
-    public function setId(?int $id): void
+    public function getEtablissemententrant(): string
     {
-        $this->id = $id;
+        return $this->etablissementEntrant;
     }
 
-    public function getTypeTransfert(): TypeTransfert
+    public function getEtablissementSortant(): string
     {
-        return $this->typeTransfert;
-    }
-
-    public function setTypeTransfert(TypeTransfert $typeTransfert): void
-    {
-        $this->typeTransfert = $typeTransfert;
-    }
-
-    public function getUtulisateur(): Utilisateur
-    {
-        return $this->utulisateur;
-    }
-
-    public function setUtulisateur(Utilisateur $utulisateur): void
-    {
-        $this->utulisateur = $utulisateur;
+        return $this->etablissementSortant;
     }
 
     public function getInscription(): Inscription
@@ -53,8 +45,35 @@ class Transfert
         return $this->inscription;
     }
 
+    public function getStatut(): StatutTransfert
+    {
+        return $this->statut;
+    }
+
+    public function setId(int $id): void
+    {
+        $this->id = $id;
+    }
+
+    public function setEtablissemententrant(string $etablissementEntrant): void
+    {
+        $this->etablissementEntrant = $etablissementEntrant;
+    }
+
+    public function setEtablissementSortant(string $etablissementSortant): void
+    {
+        $this->etablissementSortant = $etablissementSortant;
+    }
+
+    public function setStatut(StatutTransfert $statut): void
+    {
+        $this->statut = $statut;
+    }
+
     public function setInscription(Inscription $inscription): void
     {
         $this->inscription = $inscription;
     }
+
+  
 }

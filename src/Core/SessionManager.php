@@ -28,7 +28,17 @@ class SessionManager
 
     public static function isRole(string $role): bool
     {
-        return self::isConnect() && isset($_SESSION[KEY_USERCONNECT]['role']['nom']) && $_SESSION[KEY_USERCONNECT]['role']['nom'] === $role;
+        if (!self::isConnect()) {
+            return false;
+        }
+        $user = self::getData(KEY_USERCONNECT);
+        if ($user instanceof Utilisateur) {
+            return $user->getRole()?->getNom() === $role;
+        }
+        if (is_array($user) && isset($user['role']['nom'])) {
+            return $user['role']['nom'] === $role;
+        }
+        return false;
     }
 
     public static function removeData(string $key): void

@@ -2,33 +2,42 @@
 
 class Etablissement
 {
-    private ?int $id;
-    private string $nomEtablissement;
+    private int $id;
+    private string $nom;
 
-    public function __construct(
-        string $nomEtablissement,
-        ?int $id = null
-    ) {
+    public function __construct(string $nom, ?int $id = null)
+    {
+        $this->nom = $nom;
+        if ($id !== null) {
+            $this->id = $id;
+        }
+    }
+
+    public function getId(): int
+    {
+        return $this->id ?? 0;
+    }
+
+    public function getNom(): string
+    {
+        return $this->nom;
+    }
+
+    public function setId(int $id): void
+    {
         $this->id = $id;
-        $this->nomEtablissement = $nomEtablissement;
-    }
-    public function getId(): ?int
-    {
-        return $this->id;
     }
 
-    public function setId(?int $id): void
+    public function setNom(string $nom): void
     {
-        $this->id = $id;
+        $this->nom = $nom;
     }
 
-    public function getNomEtablissement(): string
+    public static function toEntity(stdClass $obj): Etablissement
     {
-        return $this->nomEtablissement;
-    }
-
-    public function setNomEtablissement(string $nomEtablissement): void
-    {
-        $this->nomEtablissement = $nomEtablissement;
+        return new Etablissement(
+            nom: (string)($obj->nom_etablissement ),
+            id: (int)($obj->etablissement_id )
+        );
     }
 }

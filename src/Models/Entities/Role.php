@@ -2,34 +2,42 @@
 
 class Role
 {
-    private ?int $id;
-    private string $nomRole;
+    private int $id;
+    private string $nom;
 
-    public function __construct(
-        string $nomRole,
-        ?int $id = null
-    ) {
+    public function __construct(string $nom, ?int $id = null)
+    {
+        $this->nom = $nom;
+        if ($id !== null) {
+            $this->id = $id;
+        }
+    }
+
+    public function getId(): int
+    {
+        return $this->id ?? 0;
+    }
+
+    public function getNom(): string
+    {
+        return $this->nom;
+    }
+
+    public function setId(int $id): void
+    {
         $this->id = $id;
-        $this->nomRole = $nomRole;
     }
 
-    public function getId(): ?int
+    public function setNom(string $nom): void
     {
-        return $this->id;
+        $this->nom = $nom;
     }
 
-    public function setId(?int $id): void
+    public static function toEntity(stdClass $obj): self
     {
-        $this->id = $id;
-    }
-
-    public function getNomRole(): string
-    {
-        return $this->nomRole;
-    }
-
-    public function setNomRole(string $nomRole): void
-    {
-        $this->nomRole = $nomRole;
+        return new self(
+            nom: (string)($obj->nom_role ),
+            id: (int)($obj->role_id )
+        );
     }
 }

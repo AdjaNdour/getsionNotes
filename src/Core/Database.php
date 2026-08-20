@@ -2,72 +2,62 @@
 
 class Database
 {
-    private static ?PDO $instanceDB = null;
-    private static string $driver = 'sql';
+    private static ?PDO $instance = null;
 
-    public static function connexionDB(): PDO
+    private function __construct() {}
+
+    public static function getInstance(): ?PDO
     {
-        if (self::$instanceDB === null) {
-
+        if (self::$instance === null) {
             try {
-                self::$instanceDB = new PDO("pgsql:host=localhost;port=5432;dbname=testeleve", "postgres", "kiki");
-                self::$driver = 'pgsql';
-
-            } catch (Exception $e) {
-
-                self::$instanceDB = new PDO("sqlite:" . dirname(__DIR__) . "/erp.db");
-                self::$driver = 'sqlite';
+                $dsn = "pgsql:host=localhost;dbname=inscription";
+                self::$instance = new PDO($dsn, "postgres", "kiki", [
+                    PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+                    PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_OBJ
+                ]);
+            } catch (PDOException $e) {
+                error_log("Connexion PostgreSQL échouée : " . $e->getMessage());
+                return null;
             }
-            self::$instanceDB->setAttribute( PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-            self::$instanceDB->setAttribute( PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
         }
-        return self::$instanceDB;
+        return self::$instance;
     }
 
-    public static function getInstanceDB(): PDO
+    public static function query(string $sql, bool $single = true): mixed
     {
-        return self::connexionDB();
+        $query = self::getInstance()->query($sql);
+        return $single ? $query->fetch() : $query->fetchAll(PDO::FETCH_OBJ);
     }
 
-    public static function getDriver(): string
+    private static function prepare(string $sql, array $datas = []): PDOStatement
     {
-        return self::$driver;
+        $prepare = self::getInstance()->prepare($sql);
+        $prepare->execute($datas);
+        return $prepare;
     }
 
-    public static function query(PDO $pdo, string $sql, bool $single = true): array|false
+    public static function executeQuery(string $sql, array $datas = [], bool $single = true): mixed
     {
-        $stmt = $pdo->query($sql);
-        return $single ? $stmt->fetch() : $stmt->fetchAll();
+        $statement = self::prepare($sql, $datas);
+        return $single ? $statement->fetch() : $statement->fetchAll(PDO::FETCH_OBJ);
     }
 
-    public static function prepare(PDO $pdo, string $sql, array $datas = []): PDOStatement
+    public static function executeUpdate(string $sql, array $datas = []): int|string
     {
-        $stmt = $pdo->prepare($sql);
-        $stmt->execute($datas);
-        return $stmt;
+        $statement = self::prepare($sql, $datas);
+        return (str_starts_with(strtoupper(trim($sql)), 'INSERT')) ? self::getInstance()->lastInsertId() : $statement->rowCount();
     }
 
-    public static function executeQuery(PDO $pdo, string $sql, array $datas = [], bool $single = true): array|false
+    public static function getAllData(string $tableName): array
     {
-        $statement = self::prepare($pdo, $sql, $datas);
-        return $single ? $statement->fetch() : $statement->fetchAll();
+        $sql = "SELECT * FROM $tableName";
+        return self::query($sql, false);
     }
-
-    public static function executeUpdate(PDO $pdo, string $sql, array $datas = []): int
+  
+    public static function getLastId(string $tableName): int
     {
-        $statement = self::prepare($pdo, $sql, $datas);
-        $trimSql = strtoupper(trim($sql));
-        if (str_starts_with($trimSql, 'INSERT')) {
-            return (int) $pdo->lastInsertId();
-        }
-        return $statement->rowCount();
-    }
-
-    public static function getAllTable(string $table): array
-    {
-        $pdo = self::connexionDB();
-        $sql = "SELECT * FROM {$table}";
-        $res = self::query($pdo, $sql, false);
-        return is_array($res) ? $res : [];
+        $sql = "SELECT id FROM $tableName ORDER BY id DESC LIMIT 1";
+        $result = self::query($sql);
+        return (int)($result->id ?? 0);
     }
 }
