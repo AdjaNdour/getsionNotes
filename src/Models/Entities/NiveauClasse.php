@@ -1,7 +1,8 @@
 <?php
-require_once __DIR__ . "/Niveau.php";
-require_once __DIR__ . "/Classe.php";
-require_once __DIR__ . "/Etablissement.php";
+
+namespace App\Models\Entities;
+
+use stdClass;
 
 class NiveauClasse
 {

@@ -106,7 +106,6 @@
                         $hasBulletin = !empty($old['bulletin'] ?? $old['bulletins'] ?? null);
                     ?>
 
-                    <!-- PHOTO IDENTITE -->
                     <div class="upload-card">
 
                         <div class="upload-card-header">
@@ -151,7 +150,6 @@
                     </div>
 
 
-                    <!-- EXTRAIT NAISSANCE -->
                     <div class="upload-card">
 
                         <div class="upload-card-header">
@@ -196,7 +194,6 @@
                     </div>
 
 
-                    <!-- CERTIFICAT MEDICAL -->
                     <div class="upload-card">
 
                         <div class="upload-card-header">
@@ -241,7 +238,6 @@
                     </div>
 
 
-                    <!-- BULLETINS -->
                     <div class="upload-card">
 
                         <div class="upload-card-header">

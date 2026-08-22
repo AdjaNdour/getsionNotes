@@ -1,10 +1,7 @@
 <?php
-require_once __DIR__ . "/Eleve.php";
-require_once __DIR__ . "/Classe.php";
-require_once __DIR__ . "/AnneeScolaire.php";
-require_once __DIR__ . "/Utilisateur.php";
-require_once __DIR__ . "/StatutTransfert.php";
-require_once __DIR__ . "/Inscription.php";
+
+namespace App\Models\Entities;
+
 class Transfert
 {
     private int $id;

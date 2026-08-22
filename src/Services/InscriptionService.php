@@ -1,5 +1,11 @@
 <?php
-require_once PATHBASE . "/src/Models/Repositories/InscriptionRepository.php";
+
+namespace App\Services;
+
+use App\Models\DTO\FilteredModel;
+use App\Models\DTO\PaginationModel;
+use App\Models\DTO\InscriptionDTO;
+use App\Models\Repositories\InscriptionRepository;
 
 class InscriptionService
 {

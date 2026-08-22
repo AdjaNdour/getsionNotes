@@ -1,7 +1,14 @@
 <?php
 
+namespace App\Core;
+
+use App\Models\Entities\Utilisateur;
+
 class Helpers
 {
+
+    private function __construct() {}
+
     public static function asset(string $path): void
     {
         echo WEB_ROUTE . "/assets/css/" . ltrim($path, '/');

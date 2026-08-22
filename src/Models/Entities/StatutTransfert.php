@@ -1,5 +1,9 @@
 <?php
 
+namespace App\Models\Entities;
+
+use stdClass;
+
 class StatutTransfert
 {
     private int $id;

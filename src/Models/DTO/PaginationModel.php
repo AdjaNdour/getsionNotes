@@ -1,5 +1,7 @@
 <?php
 
+namespace App\Models\DTO;
+
 class PaginationModel
 {
     private int $totalElements;

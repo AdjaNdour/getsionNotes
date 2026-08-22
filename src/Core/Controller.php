@@ -1,7 +1,13 @@
 <?php
 
-abstract class Controller
+namespace App\Core;
+
+class Controller
 {
+
+    private function __construct() {}
+
+    
     public static function renderView(string $folder, array $data = []): void
     {
         $viewData = $data;

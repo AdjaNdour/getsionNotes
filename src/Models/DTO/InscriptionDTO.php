@@ -1,5 +1,7 @@
 <?php
 
+namespace App\Models\DTO;
+
 class InscriptionDTO
 {
     public string $prenomEleve;

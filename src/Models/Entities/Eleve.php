@@ -1,5 +1,9 @@
 <?php
-require_once __DIR__ . "/Responsable.php";
+
+namespace App\Models\Entities;
+
+use DateTime;
+use stdClass;
 
 class Eleve
 {

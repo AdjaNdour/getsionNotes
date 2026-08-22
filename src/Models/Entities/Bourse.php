@@ -1,5 +1,7 @@
 <?php
 
+namespace App\Models\Entities;
+
 enum Bourse: string
 {
     case AUCUNE = 'AUCUNE';

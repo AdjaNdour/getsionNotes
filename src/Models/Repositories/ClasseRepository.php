@@ -1,5 +1,9 @@
 <?php
-require_once PATHBASE . "/src/Models/Entities/Classe.php";
+
+namespace App\Models\Repositories;
+
+use App\Core\Database;
+use App\Models\Entities\Classe;
 
 class ClasseRepository
 {

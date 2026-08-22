@@ -1,43 +1,54 @@
-# 📓 Journal de Développement (DEVLOG)
-**Nom & Prénom** : Adja Coura Ndour 
-**Projet** : StoreManager Pro (ERP PHP/POO & Trésorerie)  
+# 📓 Journal de Développement — Gestion Scolaire
 
----
+**Nom & Prénom :** Adja Coura Ndour
+**Projet :** Gestion Scolaire & Inscriptions — PHP / POO / MVC
 
-## 1. Suivi Chronologique des Phases
+## 1. Les principales étapes
 
-### 🌃 [Lundi - Phase 1] :
+### 🔹 Phase 1 — Base de données
 
-### Tables :
-- anneeScolaires 
-- roles 
-- statuts 
-- utilisateurs 
-- eleves 
-- classes
-- etablissements 
-- inscriptions 
+* Création des tables : élèves, utilisateurs, classes, inscriptions, années scolaires, établissements, transferts, etc.
+* Création des classes PHP correspondantes.
+* Utilisation de la POO pour mieux organiser les données.
 
-### explications  :
-- anneeScolaires: par ce qu'on a besoin de l'année en cours de l'etablissement.
-- roles : par ce que chaque utulisateur a un role , plutart dans l'application on en aura besoin lorsqu'il va se
-  connecte pour pouvoir lui donner l'acces a ses propres services.
-- statuts :  pour voir le statut de chaque inscription.
-- utilisateurs : pour voir qui est connecte et qui a fait quoi dans l'application
-- eleves : on est dans le cardre scolaire tous ce qu'on va 
-- classes
-- etablissements 
-- inscriptions 
+### 🔹 Phase 2 — Organisation du projet
 
-### Entitées :
-- anneeScolaires 
-- roles, statuts 
-- utilisateurs
-- eleves
-- classes
-- etablissements 
-- inscriptions
+* Mise en place de l'architecture **MVC**.
+* Création des contrôleurs, services et repositories.
+* Mise en place de la gestion des sessions, des formulaires et de la base de données.
+* Ajout de la pagination et des filtres.
 
-concept : encapsulation proteger les attributs de ma classe ,pour certaines entitées les foreign key dans les tables je les 
+### 🔹 Phase 3 — Composer et namespaces
 
+* Mise en place de **Composer et PSR-4**.
+* Suppression des nombreux `require_once`.
+* Organisation du projet avec des namespaces.
+* Création d'un système de requêtes avec `Request` pour gérer GET, POST et les fichiers.
+* Sécurisation du formulaire d'inscription en 4 étapes.
 
+## 2. Difficultés rencontrées
+
+### Gestion des fichiers
+
+Les nombreux `require_once` rendaient le projet difficile à gérer.
+  - **Solution :** utilisation de Composer pour charger automatiquement les classes.
+
+### Problèmes avec les sessions
+
+Le changement vers les namespaces a créé des problèmes avec les anciennes sessions.
+  - **Solution :** nettoyage et sécurisation des sessions.
+
+### Erreur de nommage
+
+Une erreur dans le nom de `StatutInscription` empêchait son chargement.
+  - **Solution :** correction du nom pour respecter les conventions.
+
+### Gestion des formulaires
+
+L'utilisation directe de `$_GET`, `$_POST` et `$_FILES` rendait le code moins propre.
+  - **Solution :** création de la classe `Request`.
+
+### Inscription en 4 étapes
+
+Il fallait conserver les informations saisies entre chaque étape.
+  - **Solution :** utilisation de la session pour sauvegarder temporairement les données, puis enregistrement final dans la base de données.

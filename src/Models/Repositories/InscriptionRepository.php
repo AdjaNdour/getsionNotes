@@ -1,5 +1,14 @@
 <?php
-require_once PATHBASE . "/src/Models/Entities/Inscription.php";
+
+namespace App\Models\Repositories;
+
+use Exception;
+use Throwable;
+use App\Core\Database;
+use App\Models\DTO\FilteredModel;
+use App\Models\DTO\PaginationModel;
+use App\Models\DTO\InscriptionDTO;
+use App\Models\Entities\Inscription;
 
 class InscriptionRepository
 {

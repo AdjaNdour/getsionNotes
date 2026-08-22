@@ -1,17 +1,20 @@
 <?php
 
-require_once PATHBASE . "/src/Services/UserService.php";
-require_once PATHBASE . "/src/Core/SessionManager.php";
-require_once PATHBASE . "/src/Core/Controller.php";
+namespace App\Controllers;
+
+use App\Core\Controller;
+use App\Core\Request;
+use App\Core\SessionManager;
+use App\Services\UserService;
 
 class AuthController
 {
-    public function login(): void
+    public static function login(): void
     {
-        if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
+        if (Request::isPost()) {
 
-            $login = trim($_POST['login'] ?? '');
-            $password = $_POST['password'] ?? '';
+            $login = trim((string)Request::post('login', ''));
+            $password = (string)Request::post('password', '');
 
             if ($login === '' || $password === '') {
                 Controller::renderView('auth/login', [
@@ -42,7 +45,7 @@ class AuthController
         Controller::renderView('auth/login');
     }
 
-    public function logout(): void
+    public static function logout(): void
     {
         SessionManager::removeData(KEY_USERCONNECT);
         Controller::redirectToRoute("");

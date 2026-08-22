@@ -1,3 +1,8 @@
+<?php
+use App\Core\Helpers;
+use App\Core\SessionManager;
+?>
+
 <div class="entete">
     <div>
         <div class="surtitre">SCOLARITÉ</div>
@@ -229,7 +234,6 @@
 
 </div>
 
-<!-- Dossier Modal -->
 <div class="modal" id="dossierModal" onclick="if(event.target===this) fermerDossier()">
     <div class="modal-box">
         <button type="button" class="close" onclick="fermerDossier()">&times;</button>

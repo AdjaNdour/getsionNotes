@@ -1,5 +1,7 @@
 <?php
 
+namespace App\Models\DTO;
+
 class FilteredModel
 {
     private array $tabFilter = [];

@@ -1,5 +1,9 @@
 <?php
-require_once dirname(__DIR__) . "/Entities/Utilisateur.php";
+
+namespace App\Models\Repositories;
+
+use App\Core\Database;
+use App\Models\Entities\Utilisateur;
 
 class UserRepository
 {

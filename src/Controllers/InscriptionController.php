@@ -1,31 +1,36 @@
 <?php
 
-require_once PATHBASE . "/src/Core/Controller.php";
-require_once PATHBASE . "/src/Core/Validator.php";
-require_once PATHBASE . "/src/Services/InscriptionService.php";
-require_once PATHBASE . "/src/Services/ClasseService.php";
-require_once PATHBASE . "/src/Services/NiveauService.php";
-require_once PATHBASE . "/src/Services/NiveauClasseService.php";
-require_once PATHBASE . "/src/Services/AnneeScolaireService.php";
-require_once PATHBASE . "/src/Services/EtablissementService.php";
-require_once PATHBASE . "/src/Models/DTO/PaginationModel.php";
-require_once PATHBASE . "/src/Models/DTO/FilteredModel.php";
-require_once PATHBASE . "/src/Models/Entities/StatutInscription.php";
-require_once PATHBASE . "/src/Models/Entities/Bourse.php";
+namespace App\Controllers;
+
+use App\Core\Controller;
+use App\Core\Request;
+use App\Core\SessionManager;
+use App\Core\Validator;
+use App\Models\DTO\FilteredModel;
+use App\Models\DTO\InscriptionDTO;
+use App\Models\DTO\PaginationModel;
+use App\Models\Entities\StatutInscription;
+use App\Services\AnneeScolaireService;
+use App\Services\ClasseService;
+use App\Services\EtablissementService;
+use App\Services\InscriptionService;
+use App\Services\NiveauService;
+use App\Services\UploadService;
 
 class InscriptionController
 {
-    public function showList(): void
+    public static function showList(): void
     {
+
         if (!SessionManager::isConnect()) {
             Controller::redirectToRoute("");
             return;
         }
 
-        $idClasse = (int)($_GET['classe'] ?? 0);
-        $statut = $_GET['statut'] ?? null;
-        $search = $_GET['search'] ?? null;
-        $page = (int)($_GET['page'] ?? 1);
+        $idClasse = (int)(Request::get('classe', 0));
+        $statut = Request::get('statut');
+        $search = Request::get('search');
+        $page = (int)(Request::get('page', 1));
 
         $filteredTableau = new FilteredModel();
         $filteredTableau->setFilter('classe', $idClasse);
@@ -45,7 +50,7 @@ class InscriptionController
 
         $inscriptions = InscriptionService::getAllInscriptionEleveFilterByClasse($filteredTableau, $pagination);
         $classes = ClasseService::getAllClasse();
-        $statuts = StatutIncription::cases();
+        $statuts = StatutInscription::cases();
 
         Controller::renderViewLayout("inscriptions/liste", "base", [
             'inscriptions' => $inscriptions,
@@ -60,7 +65,7 @@ class InscriptionController
 
 
 
-    public function inscription(): void
+    public static function inscription(): void
     {
         if (!SessionManager::isConnect()) {
             Controller::redirectToRoute("");
@@ -72,22 +77,22 @@ class InscriptionController
         $niveaux = NiveauService::getAll();
         $etablissements = EtablissementService::getAll();
 
-        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+        if (Request::isPost()) {
 
             $sessionData = SessionManager::getData('inscription_data') ?? [];
-            $action = $_POST['action'];
+            $action = Request::post('action');
 
             if ($action === 'btnStep1') {
 
-                $prenomEleve = trim($_POST['prenom_eleve']);
-                $nomEleve = trim($_POST['nom_eleve']);
-                $sexe = trim($_POST['sexe']);
-                $dateNaissance = trim($_POST['date_naissance']);
-                $lieuNaissance = trim($_POST['lieu_naissance']);
+                $prenomEleve = trim((string)Request::post('prenom_eleve', ''));
+                $nomEleve = trim((string)Request::post('nom_eleve', ''));
+                $sexe = trim((string)Request::post('sexe', ''));
+                $dateNaissance = trim((string)Request::post('date_naissance', ''));
+                $lieuNaissance = trim((string)Request::post('lieu_naissance', ''));
 
-                $idEtablissement = ((int)$_POST['id_etablissement']) ?? '';
-                $idNiveau = ((int)$_POST['id_niveau']) ?? '';
-                $idClasse = ((int)$_POST['id_classe']) ?? '';
+                $idEtablissement = ((int)Request::post('id_etablissement')) ?? '';
+                $idNiveau = ((int)Request::post('id_niveau')) ?? '';
+                $idClasse = ((int)Request::post('id_classe')) ?? '';
 
                 $errors = [];
 
@@ -107,7 +112,7 @@ class InscriptionController
                         'niveaux' => $niveaux,
                         'etablissements' => $etablissements,
                         'anneeActive' => $anneeActive,
-                        'old' => array_merge($sessionData, $_POST)
+                        'old' => array_merge($sessionData, Request::post())
                     ]);
                     return;
                 }
@@ -129,11 +134,11 @@ class InscriptionController
 
             if ($action === 'btnStep2') {
 
-                $nomCompletResponsable = trim($_POST['nom_complet_responsable']);
-                $telephoneResponsable = trim($_POST['telephone_responsable']);
-                $emailResponsable = trim($_POST['email_responsable']);
-                $adresseResponsable = trim($_POST['adresse_responsable']);
-                $bourse = strtoupper(trim($_POST['bourse']));
+                $nomCompletResponsable = trim((string)Request::post('nom_complet_responsable', ''));
+                $telephoneResponsable = trim((string)Request::post('telephone_responsable', ''));
+                $emailResponsable = trim((string)Request::post('email_responsable', ''));
+                $adresseResponsable = trim((string)Request::post('adresse_responsable', ''));
+                $bourse = strtoupper(trim((string)Request::post('bourse', '')));
                 $errors = [];
 
                 Validator::required($nomCompletResponsable, 'nom_complet_responsable', $errors, "Le nom complet du responsable est obligatoire.");
@@ -148,7 +153,7 @@ class InscriptionController
                         'niveaux' => $niveaux,
                         'etablissements' => $etablissements,
                         'anneeActive' => $anneeActive,
-                        'old' => array_merge($sessionData, $_POST)
+                        'old' => array_merge($sessionData, Request::post())
                     ]);
                     return;
                 }
@@ -167,25 +172,25 @@ class InscriptionController
 
             if ($action === 'btnStep3') {
 
-                $photoFile = $_FILES['photo_identite'] ?? [];
+                $photoFile = Request::file('photo_identite', []);
                 $uploadedPhoto = (!empty($photoFile['tmp_name']) && ($photoFile['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_OK) 
                     ? UploadService::uploadFichier($photoFile, null, ['jpg', 'jpeg', 'png', 'webp']) 
                     : null;
                 $photoIdentite = $uploadedPhoto ?? ($sessionData['photo_identite'] ?? $sessionData['photoIdentite'] ?? null);
 
-                $extraitFile = $_FILES['extrait_naissance'] ?? [];
+                $extraitFile = Request::file('extrait_naissance', []);
                 $uploadedExtrait = (!empty($extraitFile['tmp_name']) && ($extraitFile['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_OK) 
                     ? UploadService::uploadFichier($extraitFile, null, ['pdf', 'jpg', 'jpeg', 'png']) 
                     : null;
                 $extraitNaissance = $uploadedExtrait ?? ($sessionData['extrait_naissance'] ?? $sessionData['extraitNaissance'] ?? null);
 
-                $certificatFile = $_FILES['certificat_medical'] ?? $_FILES['certificat_naissance'] ?? [];
+                $certificatFile = Request::file('certificat_medical') ?? Request::file('certificat_naissance', []);
                 $uploadedCertificat = (!empty($certificatFile['tmp_name']) && ($certificatFile['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_OK) 
                     ? UploadService::uploadFichier($certificatFile, null, ['pdf', 'jpg', 'jpeg', 'png']) 
                     : null;
                 $certificatNaissance = $uploadedCertificat ?? ($sessionData['certificat_medical'] ?? $sessionData['certificat_naissance'] ?? $sessionData['certificatNaissance'] ?? null);
 
-                $bulletinFile = $_FILES['bulletin'] ?? [];
+                $bulletinFile = Request::file('bulletin', []);
                 $bulletinPaths = UploadService::uploadMultiple($bulletinFile, null, ['pdf', 'jpg', 'jpeg', 'png']);
                 $bulletins = !empty($bulletinPaths) 
                     ? implode(',', $bulletinPaths) 
@@ -240,7 +245,6 @@ class InscriptionController
                     certificatNaissance: $sessionData['certificatNaissance'] ?? $sessionData['certificat_naissance'] ?? $sessionData['certificat_medical'] ?? null,
                     bulletin: $sessionData['bulletin'] ?? $sessionData['bulletins'] ?? null
                 );
-                // Debug::dd($dto);
 
                 $success = InscriptionService::saveInscription($dto);
 
@@ -287,7 +291,7 @@ class InscriptionController
             }
         }
 
-        $step = (int)($_GET['step'] ?? 1);
+        $step = (int)(Request::get('step', 1));
 
         if ($step < 1 || $step > 4) {
             $step = 1;

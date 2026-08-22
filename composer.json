@@ -1,0 +1,16 @@
+{
+    "name": "adja/gestion-notes",
+    "description": "gestion ecole",
+    "autoload": {
+        "psr-4": {
+            "App\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "AdjaNdour",
+            "email": "adjacourandour4@gmail.com"
+        }
+    ],
+    "require": {}
+}

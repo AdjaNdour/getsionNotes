@@ -1,3 +1,8 @@
+<?php
+use App\Core\Helpers;
+use App\Core\SessionManager;
+
+?>
 <!DOCTYPE html>
 <html lang="fr">
 
@@ -19,10 +24,13 @@
         <div class="header-right">
             <div class="annee"><span class="point"></span><?= $anneeActive?->getAnnee() ?? ' ' ?></div>
             <div class="profil">
-                <?php $userConnected = SessionManager::getData(KEY_USERCONNECT); ?>
+                <?php
+                    $userConnected = SessionManager::getData(KEY_USERCONNECT);
+                    $nom =  $userConnected->getNomComplet() ?? 'AD';
+                    $roleNom = $userConnected->getRole()?->getNom() ?? '';
+                ?>
                 <div class="avatar">
                     <?php
-                        $nom = $userConnected?->getNomComplet() ?? 'AD';
                         $parts = explode(' ', trim($nom));
                         $initials = '';
                         foreach ($parts as $p) {
@@ -33,11 +41,11 @@
                 </div>
                 <div class="profil-info">
                     <strong>
-                        <?= $userConnected?->getNomComplet() ?? "" ?>
+                        <?= htmlspecialchars($nom) ?>
                     </strong>
 
                     <span>
-                        <?= $userConnected?->getRole()?->getNom() ?? "" ?>
+                        <?= htmlspecialchars($roleNom) ?>
                     </span>
                 </div>
                 <a href="<?php Helpers::pathUrl("logout"); ?>" style="margin-left: 12px; color: #dc2626; text-decoration: none; font-size: 11px; font-weight: bold;" title="Déconnexion">

@@ -1,5 +1,8 @@
 <?php
-require_once PATHBASE . "/src/Models/Repositories/EtablissementRepository.php";
+
+namespace App\Services;
+
+use App\Models\Repositories\EtablissementRepository;
 
 class EtablissementService
 {

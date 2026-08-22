@@ -1,6 +1,9 @@
 <?php
 
-require_once(PATHBASE . "/src/Core/Controller.php");
+namespace App\Core;
+
+use App\Controllers\AuthController;
+use App\Controllers\InscriptionController;
 
 class Router
 {
@@ -77,22 +80,23 @@ class Router
         $className = $this->routes[$uri]['className'] ?? $controllerFile;
         $action = $this->routes[$uri]['action'];
 
-        $filePath = dirname(__DIR__) . "/Controllers/$controllerFile.php";
-
-        if (file_exists($filePath)) {
-            require_once $filePath;
-
-            if (class_exists($className)) {
-                $controllerInstance = new $className();
-                if (method_exists($controllerInstance, $action)) {
-                    $controllerInstance->$action();
-                    return;
-                }
+        if (!class_exists($className)) {
+            $namespacedClass = "App\\Controllers\\" . $className;
+            if (class_exists($namespacedClass)) {
+                $className = $namespacedClass;
             }
-            if (function_exists($action)) {
-                $action();
+        }
+
+        if (class_exists($className)) {
+            $controllerInstance = new $className();
+            if (method_exists($controllerInstance, $action)) {
+                $controllerInstance->$action();
                 return;
             }
+        }
+        if (function_exists($action)) {
+            $action();
+            return;
         }
 
         http_response_code(404);

@@ -1,7 +1,11 @@
 <?php
 
+namespace App\Core;
+
 class Validator
 {
+    private function __construct() {}
+
     public static function required(string $value, string $key, array &$errors, string $smsError = "Ce champ est obligatoir"): bool
     {
         if (empty($value)) {

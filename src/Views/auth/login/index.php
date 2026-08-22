@@ -12,7 +12,6 @@
 
 <div class="login-container">
   <div class="login-card">
-    <!-- Header -->
     <div class="login-header">
       <div class="login-logo">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -31,7 +30,6 @@
       </div>
     <?php endif; ?>
 
-    <!-- Form -->
     <form action="<?php Helpers::pathUrl("") ?>" method="POST">
       <div class="form-group">
         <label class="form-label">
@@ -79,12 +77,10 @@
 
     </form>
 
-    <!-- Divider -->
     <div class="divider">
       <span>ou continuer avec</span>
     </div>
 
-    <!-- Help Section -->
     <div class="help-section">
       <p class="help-text">
         Vous n'avez pas encore de compte ?
@@ -98,7 +94,6 @@
   </div>
 </div>
 
-<!-- Footer -->
 <footer class="login-footer">
   <a href="#">Confidentialité</a> • 
   <a href="#">Conditions d'utilisation</a> • 

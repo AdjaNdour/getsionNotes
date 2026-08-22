@@ -1,5 +1,8 @@
 <?php
-require_once PATHBASE . "/src/Models/Repositories/UserRepository.php";
+
+namespace App\Services;
+
+use App\Models\Repositories\UserRepository;
 
 class UserService
 {

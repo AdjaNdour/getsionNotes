@@ -1,5 +1,11 @@
 <?php
 
+namespace App\Core;
+
+use PDO;
+use PDOException;
+use PDOStatement;
+
 class Database
 {
     private static ?PDO $instance = null;

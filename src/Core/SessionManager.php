@@ -1,9 +1,18 @@
 <?php
 
-define('KEY_USERCONNECT', 'userConnect');
+namespace App\Core;
+
+use App\Models\Entities\Utilisateur;
+
+if (!defined('KEY_USERCONNECT')) {
+    define('KEY_USERCONNECT', 'userConnect');
+}
 
 class SessionManager
 {
+    private function __construct() {}
+
+
     public static function sessionStart(): void
     {
         if (session_status() === PHP_SESSION_NONE) {
@@ -13,7 +22,7 @@ class SessionManager
 
     public static function getData(string $key): mixed
     {
-        return $_SESSION[$key] ?? null;
+        return $_SESSION[$key] ?? null;;
     }
 
     public static function saveData(string $key, mixed $value): void
@@ -23,7 +32,9 @@ class SessionManager
 
     public static function isConnect(): bool
     {
-        return isset($_SESSION[KEY_USERCONNECT]);
+        $user = $_SESSION[KEY_USERCONNECT] ?? null;
+
+        return isset($user);
     }
 
     public static function isRole(string $role): bool
@@ -50,4 +61,5 @@ class SessionManager
     {
         self::removeData(KEY_USERCONNECT);
     }
+
 }

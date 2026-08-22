@@ -9,7 +9,6 @@
 </head>
 
 <body>
-    <!-- Header -->
     <header class="header">
         <div class="header-left">
             <div class="header-icon">
@@ -31,7 +30,6 @@
         </a>
     </header>
 
-    <!-- Stepper -->
     <div class="stepper">
         <div class="stepper-container">
             <div class="stepper-line"></div>
@@ -63,7 +61,6 @@
         </div>
     </div>
 
-    <!-- Main Content -->
     <main class="main-content">
         <form method="POST" action="<?php Helpers::pathUrl("inscription/form"); ?>">
 
@@ -81,7 +78,6 @@
                 </div>
             <?php endif; ?>
 
-            <!-- Step 2: Responsable -->
             <div class="step-content active" id="step2">
                 <div class="section">
                     <div class="section-header">
@@ -134,7 +130,6 @@
                 </div>
             </div>
 
-            <!-- Footer -->
             <footer class="footer">
                 <a href="<?php Helpers::pathUrl("inscription/form?step=1"); ?>" class="btn btn-secondary" style="text-decoration: none;">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">

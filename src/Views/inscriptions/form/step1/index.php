@@ -9,7 +9,6 @@
 </head>
 
 <body>
-    <!-- Header -->
     <header class="header">
         <div class="header-left">
             <div class="header-icon">
@@ -31,7 +30,6 @@
         </a>
     </header>
 
-    <!-- Stepper -->
     <div class="stepper">
         <div class="stepper-container">
             <div class="stepper-line"></div>
@@ -59,7 +57,6 @@
         </div>
     </div>
 
-    <!-- Main Content -->
     <main class="main-content">
         <form method="POST" action="<?php Helpers::pathUrl("inscription/form"); ?>">
 
@@ -77,7 +74,6 @@
                 </div>
             <?php endif; ?>
 
-            <!-- Step 1: Élève -->
             <div class="step-content active" id="step1">
                 <div class="section">
                     <div class="section-header">
@@ -189,7 +185,6 @@
                 </div>
             </div>
 
-            <!-- Footer -->
             <footer class="footer">
                 <div></div>
                 <div style="display: flex; gap: 12px;">

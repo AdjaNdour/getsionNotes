@@ -1,5 +1,9 @@
 <?php
-require_once PATHBASE . "/src/Models/Entities/NiveauClasse.php";
+
+namespace App\Models\Repositories;
+
+use App\Core\Database;
+use App\Models\Entities\NiveauClasse;
 
 class NiveauClasseRepository
 {

@@ -1,5 +1,9 @@
 <?php
-require_once PATHBASE . "/src/Models/Entities/AnneeScolaire.php";
+
+namespace App\Models\Repositories;
+
+use App\Core\Database;
+use App\Models\Entities\AnneeScolaire;
 
 class AnneeScolaireRepository
 {

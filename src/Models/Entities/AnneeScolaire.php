@@ -1,5 +1,9 @@
 <?php
 
+namespace App\Models\Entities;
+
+use stdClass;
+
 class AnneeScolaire
 {
     private int $id;

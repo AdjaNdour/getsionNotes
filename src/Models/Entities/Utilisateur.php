@@ -1,5 +1,8 @@
 <?php
-require_once __DIR__ . "/Role.php";
+
+namespace App\Models\Entities;
+
+use stdClass;
 
 class Utilisateur
 {
@@ -9,7 +12,7 @@ class Utilisateur
     private string $password;
     private Role $role;
 
-    public function __construct(string $nomComplet, string $login, string $password, Role $role, ?int $id = null)
+    public function __construct(string $login, string $password, Role $role, string $nomComplet = "", ?int $id = null)
     {
         $this->nomComplet = $nomComplet;
         $this->login = $login;
@@ -40,7 +43,8 @@ class Utilisateur
         return $this->password;
     }
 
-    public function getRole(): Role
+
+    public function getRole(): ?Role
     {
         return $this->role;
     }

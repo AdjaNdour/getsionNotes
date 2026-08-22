@@ -1,11 +1,9 @@
 <?php
-require_once __DIR__ . "/Eleve.php";
-require_once __DIR__ . "/NiveauClasse.php";
-require_once __DIR__ . "/Classe.php";
-require_once __DIR__ . "/AnneeScolaire.php";
-require_once __DIR__ . "/Utilisateur.php";
-require_once __DIR__ . "/StatutInscription.php";
-require_once __DIR__ . "/Bourse.php";
+
+namespace App\Models\Entities;
+
+use DateTime;
+use stdClass;
 
 class Inscription
 {
@@ -15,12 +13,12 @@ class Inscription
     private AnneeScolaire $anneeScolaire;
     private Utilisateur $utilisateur;
     private Etablissement $etablissement;
-    private StatutIncription $statut;
+    private StatutInscription $statut;
     private Bourse $bourse;
     private ?DateTime $dateInscription;
 
     public function __construct(Eleve $eleve,NiveauClasse $niveauClasse,AnneeScolaire $anneeScolaire,Utilisateur $utilisateur,Etablissement $etablissement,
-                                StatutIncription $statut = StatutIncription::EN_ATTENTE,Bourse $bourse = Bourse::AUCUNE,?DateTime $dateInscription = null,?int $id = null
+                                StatutInscription $statut = StatutInscription::EN_ATTENTE,Bourse $bourse = Bourse::AUCUNE,?DateTime $dateInscription = null,?int $id = null
     ) {
         $this->eleve = $eleve;
         $this->niveauClasse = $niveauClasse;
@@ -50,7 +48,6 @@ class Inscription
         return $this->niveauClasse;
     }
 
-    // Alias for compatibility
     public function getClasse(): NiveauClasse|Classe
     {
         return $this->niveauClasse;
@@ -71,7 +68,7 @@ class Inscription
         return $this->etablissement;
     }
 
-    public function getStatut(): StatutIncription
+    public function getStatut(): StatutInscription
     {
         return $this->statut;
     }
@@ -116,7 +113,7 @@ class Inscription
         $this->etablissement = $etablissement;
     }
 
-    public function setStatut(StatutIncription $statut): void
+    public function setStatut(StatutInscription $statut): void
     {
         $this->statut = $statut;
     }
@@ -129,7 +126,7 @@ class Inscription
     public static function toEntity(stdClass $obj): Inscription
     {
         $statutVal = $obj->statut_inscription ;
-        $statut = StatutIncription::tryFrom($statutVal) ?? StatutIncription::EN_ATTENTE;
+        $statut = StatutInscription::tryFrom($statutVal) ?? StatutInscription::EN_ATTENTE;
 
         $bourseVal = strtoupper($obj->bourse);
         $bourse = Bourse::tryFrom($bourseVal) ?? Bourse::AUCUNE;
